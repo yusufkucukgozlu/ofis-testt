@@ -1,0 +1,1832 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Temel Bilgisayar Bilimleri Final Soruları</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            padding: 20px;
+            line-height: 1.6;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+            padding: 40px;
+        }
+
+        h1 {
+            text-align: center;
+            color: #333;
+            margin-bottom: 30px;
+            font-size: 2.5em;
+            border-bottom: 3px solid #667eea;
+            padding-bottom: 15px;
+        }
+
+        .question {
+            background: #f8f9fa;
+            border-left: 5px solid #667eea;
+            padding: 20px;
+            margin-bottom: 25px;
+            border-radius: 8px;
+            transition: transform 0.2s;
+        }
+
+        .question:hover {
+            transform: translateX(5px);
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+        }
+
+        .question-number {
+            font-weight: bold;
+            color: #667eea;
+            font-size: 1.2em;
+            margin-bottom: 10px;
+        }
+
+        .question-text {
+            font-size: 1.1em;
+            margin-bottom: 15px;
+            color: #333;
+        }
+
+        .options {
+            list-style: none;
+            padding-left: 0;
+        }
+
+        .option {
+            padding: 10px 15px;
+            margin: 8px 0;
+            background: white;
+            border-radius: 5px;
+            border: 2px solid #e0e0e0;
+            transition: all 0.3s;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+        }
+
+        .option:hover {
+            border-color: #667eea;
+            background: #f0f4ff;
+        }
+
+        .option input[type="radio"] {
+            margin-right: 10px;
+            cursor: pointer;
+            flex-shrink: 0;
+        }
+
+        .option label {
+            cursor: pointer;
+            flex: 1;
+            display: flex;
+            align-items: center;
+        }
+
+        .option.selected {
+            border-color: #667eea;
+            background: #e3f2fd;
+        }
+
+        .option.correct {
+            background: #d4edda;
+            border-color: #28a745;
+            font-weight: bold;
+            color: #155724;
+        }
+
+        .option.incorrect {
+            background: #f8d7da;
+            border-color: #dc3545;
+            font-weight: bold;
+            color: #721c24;
+        }
+
+        .result-message {
+            margin-top: 10px;
+            padding: 10px;
+            border-radius: 5px;
+            font-weight: bold;
+            display: none;
+        }
+
+        .result-message.correct {
+            background: #d4edda;
+            color: #155724;
+            border: 2px solid #28a745;
+            display: block;
+        }
+
+        .result-message.incorrect {
+            background: #f8d7da;
+            color: #721c24;
+            border: 2px solid #dc3545;
+            display: block;
+        }
+
+        .answer-label {
+            display: inline-block;
+            width: 30px;
+            font-weight: bold;
+            color: #667eea;
+        }
+
+        .table-container {
+            margin: 15px 0;
+            overflow-x: auto;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 10px 0;
+            background: white;
+        }
+
+        table td, table th {
+            border: 1px solid #ddd;
+            padding: 8px;
+            text-align: center;
+        }
+
+        table th {
+            background: #667eea;
+            color: white;
+        }
+
+        .stats {
+            text-align: center;
+            padding: 20px;
+            background: #e9ecef;
+            border-radius: 8px;
+            margin-bottom: 30px;
+        }
+
+        .stats h2 {
+            color: #667eea;
+            margin-bottom: 10px;
+        }
+
+        .stats-info {
+            display: flex;
+            justify-content: space-around;
+            flex-wrap: wrap;
+            gap: 20px;
+            margin-top: 15px;
+        }
+
+        .stat-item {
+            padding: 10px 20px;
+            background: white;
+            border-radius: 8px;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+        }
+
+        .stat-item span {
+            font-size: 1.5em;
+            font-weight: bold;
+            color: #667eea;
+        }
+
+        @media print {
+            body {
+                background: white;
+            }
+            .container {
+                box-shadow: none;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .container {
+                padding: 20px;
+            }
+            h1 {
+                font-size: 1.8em;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>TEMEL BİLGİSAYAR BİLİMLERİ FİNAL SORULARI</h1>
+        
+        <div class="stats">
+            <h2>Toplam Soru Sayısı: 142</h2>
+            <div class="stats-info">
+                <div class="stat-item">
+                    <div>Cevaplanan</div>
+                    <span id="answered-count">0</span> / 142
+                </div>
+                <div class="stat-item">
+                    <div>Doğru</div>
+                    <span id="correct-count" style="color: #28a745;">0</span>
+                </div>
+                <div class="stat-item">
+                    <div>Yanlış</div>
+                    <span id="incorrect-count" style="color: #dc3545;">0</span>
+                </div>
+                <div class="stat-item">
+                    <div>Başarı Oranı</div>
+                    <span id="success-rate">0%</span>
+                </div>
+            </div>
+        </div>
+
+        <div id="questions-container"></div>
+    </div>
+
+    <script>
+        const questions = [
+            {
+                num: 1,
+                text: '=Eğer(E4>70;"GEÇTİ";"KALDI") işlemin açıklaması aşağıdakilerden hangisidir?',
+                options: [
+                    'E4 büyük eşit 70 ise KALDI yazar',
+                    'E4 boş ise GEÇTİ yazar',
+                    'E4 küçük 70 ise GEÇTİ yazar',
+                    'E4 büyük 70 ise GEÇTİ yazar',
+                    'hiçbiri'
+                ],
+                correct: 'D'
+            },
+            {
+                num: 2,
+                text: 'Veri tablosunun grafiğini oluşturmak için hangi yöntem izlenir?',
+                options: [
+                    'Ekle-Resim',
+                    'Ekle-Grafik',
+                    'Ekle-Grafik-Otomatik Ekle',
+                    'Biçim-Otomatik biçim',
+                    'Araçlar-Özelleştir'
+                ],
+                correct: 'B'
+            },
+            {
+                num: 3,
+                text: 'Ekle/Grafik ne işlem yapar?',
+                options: [
+                    'Çalışma kitabına bir grafik ekler',
+                    'Çalışma kitabından bir grafik siler',
+                    'Çalışma kitabına bir grafik kopyalar',
+                    'Çalışma kitabından bir dosya ismi değiştirir',
+                    'Aktif hücrelerdeki bilgiyi siler'
+                ],
+                correct: 'A'
+            },
+            {
+                num: 4,
+                text: "PowerPoint'te mevcut slayt düzenini değiştirmek için hangi menü veya komut kullanılır?",
+                options: [
+                    'slayt gösterisi/slayt düzeni',
+                    'değiştir/slayt düzeni',
+                    'biçim/slayt düzeni',
+                    'görünüm/slayt düzeni',
+                    'araçlar/slayt düzeni'
+                ],
+                correct: 'C'
+            },
+            {
+                num: 5,
+                text: 'Aşağıdakilerden hangisi ekle menüsünden eklenemez?',
+                options: ['satır', 'grafik', 'köprü', 'hiçbiri', 'dosya'],
+                correct: 'E'
+            },
+            {
+                num: 6,
+                text: "Excel programındaki veri menüsünde \"tümünü yenile\" butonunun kısayol tuşu hangisidir?",
+                options: ['Ctrl+Alt+F5', 'Ctrl+F5', 'Alt+F4', 'Shift+F2', 'Alt+F2'],
+                correct: 'A'
+            },
+            {
+                num: 7,
+                text: "PowerPoint'e hazırlanan slaytların hepsinin aynı ekranda görüntülünmesini sağlayan menü komutu aşağıdakilerden hangisidir?",
+                options: [
+                    'görünüm/slayt sıralayıcısı',
+                    'düzen/slayt sıralayıcısı',
+                    'slayt sıralayıcısı/slayt gösterisi',
+                    'dosya/slayt sıralayıcısı',
+                    'hiçbiri'
+                ],
+                correct: 'A'
+            },
+            {
+                num: 8,
+                text: '=B4+B5+B6+B7 işleminin eşdeğeri aşağıdakilerden hangisidir?',
+                options: [
+                    '=Topla(B4;B7)',
+                    '=Topla(B4,B7)',
+                    '=Topla(B4:B7)',
+                    'hiçbiri',
+                    '=Topla(B4-B7)'
+                ],
+                correct: 'C'
+            },
+            {
+                num: 9,
+                text: 'Aşağıdakilerden hangisi çalışma kitabına çalışma sayfası ekler?',
+                options: [
+                    'ekle/çalışma',
+                    'biçim/sayfa',
+                    'ekle/çalışma sayfası',
+                    'veri/çalışma sayfası',
+                    'ekle/resim'
+                ],
+                correct: 'C'
+            },
+            {
+                num: 10,
+                text: '=TOPLA(A1:A3;A7) formülünün açılımı nedir?',
+                options: ['a1+a2+a3+a7', 'a1', 'a3+a2', 'a3+a2', 'a2'],
+                correct: 'A'
+            },
+            {
+                num: 11,
+                text: "PowerPoint'te hazır olarak gelen zemin deseni, yazı rengi ve tipleri gibi ayarlara ne denir?",
+                options: ['zemin taslağı', 'tasarım', 'slayt düzeni', 'taslak', 'arka planı'],
+                correct: 'B'
+            },
+            {
+                num: 12,
+                text: "Excel'de bir sütunun tamamını seçmek istersek nasıl bir işlem yapılır?",
+                options: [
+                    'Düzen/Sütun',
+                    'Biçim/Sütun',
+                    'Seçilecek satır numarasının üzerine tıklanır',
+                    'Seçilecek sütun adı üzerine tıklanır',
+                    'Biçim/düzen'
+                ],
+                correct: 'D'
+            },
+            {
+                num: 13,
+                text: '=B4+B5+B6+B7 işleminin eşdeğeri aşağıdakilerden hangisidir?',
+                options: [
+                    '=Topla(B4;B7)',
+                    '=Topla(B4,B7)',
+                    '=Topla(B4:B7)',
+                    'Hiçbiri',
+                    '=Topla(B4B7)'
+                ],
+                correct: 'C'
+            },
+            {
+                num: 14,
+                text: "Excel'de formüllerin başında Aşağıdakilerden hangisi kullanılır?",
+                options: ['*', '?', '=', '%', '/'],
+                correct: 'C'
+            },
+            {
+                num: 15,
+                text: '=Eğer(E4>70;"Geçti";"Kaldı") işleminin açıklaması aşağıdakilerden hangisidir?',
+                options: [
+                    'E4 büyük eşit 70 ise Kaldı yazar',
+                    'E4 boş ise Geçti yazar',
+                    'E4 küçük 70 ise Geçti yazar',
+                    'E4 büyük 70 ise Geçti yazar',
+                    'E4 küçük 70 ise Kaldı yazar'
+                ],
+                correct: 'D'
+            },
+            {
+                num: 16,
+                text: 'Veri tablosunun grafiğini oluşturmak için hangi yöntem izlenir?',
+                options: [
+                    'Ekle – Resim',
+                    'Ekle – Grafikler',
+                    'Biçim – Otomatik Biçim',
+                    'Araçlar – Özelleştir',
+                    'Görünüm-Oluştur'
+                ],
+                correct: 'B'
+            },
+            {
+                num: 17,
+                text: 'Excel Belgesinde Bulunan Köprü(Bağlantı) Nasıl Kaldırılır?',
+                options: [
+                    'Giriş Sekmesi – Hücreler Bölümü –Sil',
+                    'Ekle Sekmesi – Bağlantılar Bölümü – Köprü – Çıkan Penceren Köprüyü Kaldır',
+                    'Giriş Sekmesi – Bağlantılar Bölümü – Köprü – Çıkan Penceren Köprüyü Kaldır',
+                    'Görünüm Sekmesi – Bağlantılar Bölümü – Köprü – Çıkan Penceren Köprüyü Kaldır',
+                    'Ekle-Bağlantı-Köprü'
+                ],
+                correct: 'B'
+            },
+            {
+                num: 18,
+                text: 'Ekle / Grafik ne işlem yapar?',
+                options: [
+                    'Çalışma kitabına bir grafik ekler.',
+                    'Çalışma kitabından bir grafik siler.',
+                    'Çalışma kitabına bir grafik kopyalar.',
+                    'Çalışma kitabından bir dosya ismini değiştirir',
+                    'Çalışma kitabından resim ekler.'
+                ],
+                correct: 'A'
+            },
+            {
+                num: 19,
+                text: 'Ekle-Hücreler komut satırı ile aşağıdakilerden hangisi yapılamaz?',
+                options: [
+                    'Yeni bir çalışma sayfası açar.',
+                    'Yeni bir satır açar.',
+                    'Yeni bir hücre ekler.',
+                    'Yeni bir sütun ekler.',
+                    'Yeni bir metin ekler.'
+                ],
+                correct: 'A'
+            },
+            {
+                num: 20,
+                text: 'Aşağıdakilerden hangisi çalışma kitabına çalışma sayfası ekler?',
+                options: [
+                    'Ekle – Çalışma',
+                    'Biçim – Sayfa',
+                    'Ekle – Çalışma',
+                    'Veri – Çalışma – Sayfa',
+                    'Ekle-Sayfa'
+                ],
+                correct: 'C'
+            },
+            {
+                num: 21,
+                text: "Aşağıdakilerden Hangisi Excel De Hücredeki Metni Yönlendirir?(Yazıyı Dikey Vb. Yapmak)",
+                options: [
+                    '(Hücre Seçili İken) Giriş Sekmesi – Hizalama Gurubu –Yönlendirme Aracı(İstenilen Seçenekle Yapılır)',
+                    'Ekle Sekmesi – Hizalama Gurubu',
+                    'Sayfa Düzeni Sekmesi – Sayfa Yapısı Gurubu – Yönlendirme',
+                    'Böyle Bir İşlem Excel De Yapılamaz.',
+                    'Görünüm/ Hizalama'
+                ],
+                correct: 'A'
+            },
+            {
+                num: 22,
+                text: "Aşağıdakilerden hangisi Excel'de formül çubuğunu gösterir gizler?",
+                options: [
+                    'Görünüm – Durum Çubuğu',
+                    'Görünüm – Araç Çubuğu',
+                    'Görünüm – Formül Çubuğu',
+                    'Görünüm – Altbilgi, Üstbilgi',
+                    'Hiçbiri'
+                ],
+                correct: 'C'
+            },
+            {
+                num: 23,
+                text: 'Hücreye girilen bilgiler için aşağıdakilerden hangisi yanlıştır?',
+                options: ['Sayı', 'Formül / Fonksiyon', 'Metin', 'Menü', 'Hiçbiri'],
+                correct: 'D'
+            },
+            {
+                num: 24,
+                text: 'Aşağıdaki formüllerden hangisi A1, A2 ve A3 hücrelerine girilmiş sayıları toplar?',
+                options: [
+                    '=TOPLA(A1;A3)',
+                    '=TOPLA(A1;A2;A3)',
+                    '=TOPLA(A1:A3)+TOPLA(A1:A3)',
+                    '=TOPLA(A1)+TOPLA(A2)+TOPLA(A3)',
+                    'TOPLA(A1;A3)'
+                ],
+                correct: 'B'
+            },
+            {
+                num: 25,
+                text: "PowerPoint' te slayt geçişi ayarlarını yapmak için hangi sıra takip edilmelidir ?",
+                options: [
+                    'Düzen / Slayt Geçişi',
+                    'Slayt Gösterisi / Özel Animasyon / Slayt Geçişi',
+                    'Ekle / Özel Animasyon / Slayt Geçişi',
+                    'Düzen / Özel Animasyon / Slayt Geçişi',
+                    'Slayt gösterisi / Slayt geçişi'
+                ],
+                correct: 'E'
+            },
+            {
+                num: 26,
+                text: 'Yukarıdaki tabloya göre aylık ortalama gideri veren formül aşağıdakilerden hangisidir? (Tablo: A-GELİR, B-GİDER, C2:OCAK 150-100, C3:ŞUBAT 300-150, C4:MART 250-200, C5:NİSAN 200-500)',
+                options: [
+                    '=ortalama(B2:B5)',
+                    '=ortalama(C2:C5)',
+                    '=ortalama(C2;C5)',
+                    '=ortalama(B2;B5)',
+                    '=ortalama(B2+C5)'
+                ],
+                correct: 'B'
+            },
+            {
+                num: 27,
+                text: 'Farklı hücrelerdeki veriler üzerinde işlem yapmak için kullanılan işaret hangisidir?',
+                options: ['-', ';', '*', '/', '='],
+                correct: 'B'
+            },
+            {
+                num: 28,
+                text: "PowerPoint'te slaytın yatay veya dikey olmasını hangi menü ve komuttan yapabiliriz?",
+                options: [
+                    'dosya/sayfa yapısı',
+                    'düzen/sayfa yapısı',
+                    'biçim/slayt yapısı',
+                    'araçlar/seçenekler/sayfa yapısı',
+                    'slayt gösterisi/seçenekler'
+                ],
+                correct: 'A'
+            },
+            {
+                num: 29,
+                text: "PowerPoint'te slayta açıklama eklemek için hangi menü veya komut kullanılır?",
+                options: [
+                    'görünüm/açıklama',
+                    'slayt gösterisi/açıklama',
+                    'ekle/açıklama',
+                    'biçim/açıklama',
+                    'düzen/açıklama'
+                ],
+                correct: 'C'
+            },
+            {
+                num: 30,
+                text: "A3 ile C1'i toplayıp D2 ile çarpan formülün sonucu kaçtır? (Tablo verileri: A3=7, C1=2, D2=8)",
+                options: ['17', '27', '72', '36', '80'],
+                correct: 'C'
+            },
+            {
+                num: 31,
+                text: 'Yukarıdaki düğmenin görevi nedir? (Birleştir ve Ortala düğmesi)',
+                options: [
+                    'Metin kutusu ekler',
+                    'Seçilen Hücreleri tabloya dönüştürür',
+                    'Seçilen hücreleri birleştirir ve ortalar',
+                    'Seçilen hücrelerdeki yazıları genişletir',
+                    'Hiçbiri'
+                ],
+                correct: 'C'
+            },
+            {
+                num: 32,
+                text: "Aşağıdakilerden hangisi gözden geçir sekmesi içinde yer almaz?",
+                options: ['yazım denetimi', 'araştır', 'çevir', 'eş anlamlılar', 'arka plan'],
+                correct: 'E'
+            },
+            {
+                num: 33,
+                text: '= ORTALAMA(A1:A3;A5) formülü hangi hücrelerin ortalamasını alır?',
+                options: [
+                    'A1;A2;A3;A4;A5',
+                    'A1;A3;A5',
+                    'A1;A3;A4;A5',
+                    'A1;A2;A3;A5',
+                    'A1A2;A3:A5'
+                ],
+                correct: 'D'
+            },
+            {
+                num: 34,
+                text: 'Veri tablosunun grafiğini oluşturmak için hangi yöntem izlenir?',
+                options: [
+                    'ekle-resim',
+                    'ekle-grafik',
+                    'biçim-otomatik biçim',
+                    'araçlar-özelleştir',
+                    'görünüm-araç çubuğu'
+                ],
+                correct: 'B'
+            },
+            {
+                num: 35,
+                text: 'Bir sunumdaki yazı tipi nereden değiştirilir?',
+                options: [
+                    'düzen-nesne',
+                    'giriş-yazı tipi',
+                    'görünüm-normal',
+                    'biçim-slayt tasarımı',
+                    'düzen-yazı tipi'
+                ],
+                correct: 'B'
+            },
+            {
+                num: 36,
+                text: 'Sayfaya satır eklemek için aşağıdakilerden hangisi kullanılmalıdır?',
+                options: [
+                    'ekle-satır',
+                    'biçim-sütun',
+                    'ekle-yeni sütun',
+                    'düzen-sütun',
+                    'biçim-satır'
+                ],
+                correct: 'A'
+            },
+            {
+                num: 37,
+                text: "Aşağıdakilerden hangisi Excel'de formül çubuğunu gösterir gizler?",
+                options: [
+                    'görünüm-durum çubuğu',
+                    'görünüm-araç çubuğu',
+                    'görünüm-formül çubuğu',
+                    'görünüm-alt bilgi',
+                    'görünüm-üst bilgi'
+                ],
+                correct: 'C'
+            },
+            {
+                num: 38,
+                text: '=Eğer(E4>70;"Geçti";"Kaldı") işleminin açıklaması aşağıdakilerden hangisidir?',
+                options: [
+                    'E4 büyük eşit 70 ise kaldı yazar.',
+                    'E4 boş ise geçti yazar.',
+                    'E4 küçük 70 ise geçti yazar.',
+                    'E4 büyük 70 ise geçti yazar.',
+                    'hiçbiri'
+                ],
+                correct: 'D'
+            },
+            {
+                num: 39,
+                text: 'Bir sunudaki slaytların tamamını ekrandan görmek için hangisi uygulanmalıdır?',
+                options: [
+                    'durum çubuğu-slayt görünümü',
+                    'biçim-tasarımı uygula',
+                    'görünüm-sunu görünümleri-slayt tasarlayıcısı',
+                    'slayt gösterisi-slayt geçişi',
+                    'biçim-slayt tasarımı'
+                ],
+                correct: 'C'
+            },
+            {
+                num: 40,
+                text: 'Excel de makroları görüntüleme hangi menüde bulunur?',
+                options: [
+                    'sayfa düzeni-makro- makroları görüntüle',
+                    'görünüm-makro-makroları görüntüle',
+                    'ekle- makro-makroları görüntüle',
+                    'giriş-makro-makroları görüntüle',
+                    'formüller-makro-makroları görüntüle'
+                ],
+                correct: 'B'
+            },
+            {
+                num: 41,
+                text: "Excel 2007' de yandaki şeklin ismi nedir? (Metni Sütunlara Dönüştür)",
+                options: [
+                    'Tablo Ekle',
+                    'Çapraz Başvuru',
+                    'Metni Sütunlara Dönüştür',
+                    'Yinelenenleri Kaldır',
+                    'Hiçbiri'
+                ],
+                correct: 'C'
+            },
+            {
+                num: 42,
+                text: "Excel 2007'de Veri Tablosu sekmesi hangi alt menü grubunda yer alır?",
+                options: [
+                    'Veri – Ana hat',
+                    'Veri – Veri Araçları',
+                    'Veri - Veri Araçları – Birleştir',
+                    'Veri – Bağlantılar',
+                    'Hiçbiri'
+                ],
+                correct: 'B'
+            },
+            {
+                num: 43,
+                text: "Yukarıdaki tabloya göre Murat'ın Vize ve Final Ortalamaları aşağıdaki hangi formülle hesaplanır? (vize=%30, final=%70)",
+                options: [
+                    'ORTALAMA(B4*B5%30)>=(C4*C5%70)',
+                    '=ORT(B4*30%)+(C4*70%)',
+                    '=EĞERSAY(B4*30%)+(C4*70%)',
+                    '=BAĞ-DEĞ-SAY(B4*30%)+(C4*70%)',
+                    '=ORTALAMA(B4*30%)+(C4*70%)'
+                ],
+                correct: 'E'
+            },
+            {
+                num: 44,
+                text: "PowerPoint 2007' de yandaki şeklin ismi nedir? (Pencereye Sığdır)",
+                options: ['Kenar Boşlukları', 'Pencereye Sığdır', 'Boyut', 'Girintile', 'Hiçbiri'],
+                correct: 'B'
+            },
+            {
+                num: 45,
+                text: "PowerPoint 2007'de slayt gösteri hangi klavye kısa yoluyla çalıştırılır?",
+                options: ['F1', 'F13', 'Ctrl + Tab + F1', 'F5', 'F12'],
+                correct: 'D'
+            },
+            {
+                num: 46,
+                text: 'Excelde çalışma kitaplarında satır nasıl eklenir?',
+                options: [
+                    'Dosya-satır ekle',
+                    'Ekle-satır',
+                    'Ekle-satır ekle',
+                    'Düzen-satır ekle',
+                    'Dosya-satır'
+                ],
+                correct: 'B'
+            },
+            {
+                num: 47,
+                text: '=Topla(A1:A3) =Sum(A1:A3) formulünün açılımı nedir?',
+                options: ['a1+a2+a3', 'a1', 'a1+a3', 'a3+a2', 'Hicbiri'],
+                correct: 'A'
+            },
+            {
+                num: 48,
+                text: 'Excel sayfasını yatay yapmak için hangisi kullanılır?',
+                options: [
+                    'Sayfa düzeni',
+                    'Sayfa düzeni- yönlendirme-yatay',
+                    'Sayfa düzeni- kenar boşlukları',
+                    'Sayfa düzeni-boyut',
+                    'Dosya- cetvel'
+                ],
+                correct: 'B'
+            },
+            {
+                num: 49,
+                text: 'Powerpoint programını kullanım amacı aşağıdakilerden hangisidir?',
+                options: [
+                    'Resim yapmak',
+                    'Hesaplama yaptırmak ve tablo oluşturmak',
+                    'Bir konuyu anlatmak için sunum hazırlamak',
+                    'Bilgisayarda yazı yazmak ve düzenleme yapmak',
+                    'Hepsi'
+                ],
+                correct: 'C'
+            },
+            {
+                num: 50,
+                text: 'Aşağıdakilerden hangisi ekle menüsünden eklenmez?',
+                options: ['Dosya', 'Satır', 'Grafik', 'Köprü', 'Çizimler'],
+                correct: 'A'
+            },
+            {
+                num: 51,
+                text: 'Aşağıdakilerden hangisi sayfa düzeni menüsünde bulunmaz?',
+                options: ['Temalar', 'Sayfa yapısı', 'Grafikler', 'Sayfa seçenekleri', 'Yerleştir'],
+                correct: 'C'
+            },
+            {
+                num: 52,
+                text: '=Eğer(E4>70;"Geçti";"Kaldı") işleminin açıklaması aşağıdakilerden hangisidir?',
+                options: [
+                    'E4 büyük eşit 70 ise kaldı yazar',
+                    'E4 boş ise geçti yazar',
+                    'E4 küçük 70 ise geçti yazar',
+                    'E4 büyük 70 ise geçti yazar',
+                    'E4 küçük ise eşit 70 ise geçti yazar'
+                ],
+                correct: 'D'
+            },
+            {
+                num: 53,
+                text: 'Powerpoint sunumuzu hangi kısayol tuşu ile gösteri olarak başlatırız?',
+                options: ['F1', 'F2', 'F3', 'F4', 'F5'],
+                correct: 'E'
+            },
+            {
+                num: 54,
+                text: "Yandaki düğmenin Excel'de görevi nedir? (Para birimi)",
+                options: [
+                    'Resim eklemeye yarar',
+                    'Seçilen hücredeki değeri Dolar kuruna çevirir',
+                    'Seçilen hücrelerdeki değerleri para birimi yapar',
+                    'Para resmi eklemeye yarar',
+                    'Sayfanın yakınlaşma uzaklaşma yüzdesini gösterir'
+                ],
+                correct: 'C'
+            },
+            {
+                num: 55,
+                text: 'Excel de sayıları veya yazıları yazdığımız bölümlere ne ad verilir?',
+                options: ['Sayı hanesi', 'Grafik', 'Tablo', 'Hücre', 'Sütun'],
+                correct: 'D'
+            },
+            {
+                num: 56,
+                text: 'Aşağıdakilerden hangisi formül olamaz?',
+                options: [
+                    'A1+B1',
+                    '=A1+B1',
+                    '=(A1+B1)',
+                    '=TOPLA(A1:C1)',
+                    '=A1-B1'
+                ],
+                correct: 'A'
+            },
+            {
+                num: 57,
+                text: 'Belgeye sayfa numarası eklemek için aşağıdakilerden hangisi kullanılır ?',
+                options: [
+                    'Düzen - Sayfa Numarası',
+                    'Dosya – Sayfa Numarası',
+                    'Biçim – Sayfa Numarası',
+                    'Ekle – Sayfa Numarası',
+                    'Hiçbiri'
+                ],
+                correct: 'D'
+            },
+            {
+                num: 58,
+                text: 'Normal sayfa görünümünden sayfa düzenine geçmek için kullandığımız yol aşağıdakilerden hangisidir?',
+                options: [
+                    'Dosya – Sayfa Yapısı',
+                    'Görünüm – Sayfa Düzeni',
+                    'Ekle – Sayfa Düzeni',
+                    'Görünüm – Bağlantılı Görünüm',
+                    'Dosya – Sayfa Yapısı- Yakınlaştır'
+                ],
+                correct: 'B'
+            },
+            {
+                num: 59,
+                text: 'Yukarıdaki araç çubuğunun adı nedir? (Formül araç çubuğu)',
+                options: [
+                    'Standart araç çubuğu',
+                    'Biçimlendirme araç çubuğu',
+                    'Menü araç çubuğu',
+                    'Formül araç çubuğu',
+                    'Grafik'
+                ],
+                correct: 'D'
+            },
+            {
+                num: 60,
+                text: 'Yandaki düğmelerin görevi sırası ile nedir? (Sıralama düğmeleri)',
+                options: [
+                    'Artan sıralama-Azalan sıralama',
+                    'Azalan sıralama-Artan sıralama',
+                    'Numaralandırma-Madde imleri',
+                    'Madde imleri-Numaralandırma',
+                    'Madde imleri-Artan sıralama'
+                ],
+                correct: 'A'
+            },
+            {
+                num: 61,
+                text: '=EĞER(D4>80;"GEÇTİ";"KALDI") fonksiyonunda GEÇTİ yazabilmesi için D4 kaç olmalıdır?',
+                options: ['19', '80', '88', '60', '70'],
+                correct: 'C'
+            },
+            {
+                num: 62,
+                text: "Çalışma sayfasında, B4 hücresinden B9'a kadar olan aralıktaki değerleri toplayıp B10 hücresinde göstermek için girilecek formül aşağıdakilerden hangisidir?",
+                options: [
+                    'B4+B5+B6+B7+B8+B9=B10',
+                    'TOPLA(B4:B9)',
+                    '=TOPLA(B4;B9)',
+                    '=TOPLA(B4:B9)',
+                    'B4:B9=B10'
+                ],
+                correct: 'D'
+            },
+            {
+                num: 63,
+                text: 'Ekle > Simge menüsü ile ilgili aşağıdakilerden hangisi doğrudur?',
+                options: [
+                    'π, α, θ, δ, gibi kimya, fizik ve matematik sembollerini yazabiliriz.',
+                    'Yönetim şeması çizebiliriz.',
+                    'Tablo yapmaya yarar.',
+                    'Grafik ekler.',
+                    'Küçük resim ekler'
+                ],
+                correct: 'A'
+            },
+            {
+                num: 64,
+                text: 'Giriş menü sekmesi yazı tipi ayar seçenekleri ile aşağıdakilerden hangisi yapılamaz ?',
+                options: [
+                    'Yazı tipini değiştirmek',
+                    'Yazı boyutunu değiştirmek',
+                    'Yer işareti koymak',
+                    'Altı çizili yapmak',
+                    'Yazıyı salt bilgi olarak yazabiliriz'
+                ],
+                correct: 'B'
+            },
+            {
+                num: 65,
+                text: 'Sunuya bir fotoğraf albümü eklemek istediğinizde, aşağıdaki işlemlerden hangisi yapılır?',
+                options: [
+                    'Tasarım sekmesindeki Fotoğraf Albümü düğmesini tıklamak',
+                    'Giriş sekmesindeki Resimler grubunda Fotoğraf Albümü düğmesini tıklamak.',
+                    'Ekle sekmesindeki Resimler grubunda Fotoğraf Albümü düğmesini tıklamak.',
+                    'Ekle sekmesindeki Fotoğraflar grubunda Fotoğraf Albümü düğmesini tıklamak',
+                    "Slayt Düzeni'nin yayındaki oku tıklayıp Fotoğraf Albümü'nü seçmek."
+                ],
+                correct: 'C'
+            },
+            {
+                num: 66,
+                text: 'Aşağıdakilerden hangisi yanlıştır?',
+                options: [
+                    'Formüllerde boşluk yerine (" ") kullanılır.',
+                    'Formüller = (eşittir) işareti ile başlar.',
+                    'İşlev sihirbazı ( fx ) yardımı ile formül oluşturmak mümkündür.',
+                    'Formüller # işareti ile başlar',
+                    'Formül başına( = )eşittirden sonra EĞER gelir.'
+                ],
+                correct: 'D'
+            },
+            {
+                num: 67,
+                text: 'Sayfaya sütun eklemek için aşağıdakilerden hangisi kullanılmalıdır?',
+                options: [
+                    'Ekle-Sütun',
+                    'Biçim-Sütun',
+                    'Ekle-Yeni Sütun',
+                    'Düzen-Sütun',
+                    'Giriş-Sütun'
+                ],
+                correct: 'A'
+            },
+            {
+                num: 68,
+                text: 'Excel kitabına çalışma sayfası eklemek için aşağıdaki seçeneklerden hangisi kullanılmalıdır?',
+                options: [
+                    'Düzen-Çalışma Sayfası',
+                    'Ekle-Çalışma Sayfası',
+                    'Dosya-Çalışma Sayfası',
+                    'Araçlar-Ekle-Çalışma Sayfası',
+                    'Ekle-Dosya-Çalışma Sayfası'
+                ],
+                correct: 'B'
+            },
+            {
+                num: 69,
+                text: "PowerPoint' te bir sunu oluştururken dikkat edilecek en önemli iki nokta aşağıdakilerden hangisidir ?",
+                options: [
+                    'Artalan / Hizalama',
+                    'Slayt Numarası / Tarih ve Saat',
+                    'Yazı Tipi / Boyutu',
+                    'Kompozisyon / Zamanlama',
+                    'Arka plan rengi'
+                ],
+                correct: 'D'
+            },
+            {
+                num: 70,
+                text: 'Makroları kaydetmek için kullanılan buton aşağıdakilerden menülerin içindedir?',
+                options: ['Görünüm', 'Veri', 'Ekle', 'Gözden geçir', 'Formüller'],
+                correct: 'A'
+            },
+            {
+                num: 71,
+                text: 'Aşağıdakilerden hangisi excelde gözden geçir menüsü için Shift+F2 kısa yoluyla bulunur?',
+                options: ['Çevir', 'Araştır', 'Eş anlamlılar', 'Yeni açıklama', 'Yazım denetimi'],
+                correct: 'D'
+            },
+            {
+                num: 72,
+                text: 'Yandaki tablodan yararlanarak =TOPLA(A:A) işleminin sonucu nedir? (A sütunu: 3, 7, 7, 2)',
+                options: ['24', '42', '54', '19', '25'],
+                correct: 'A'
+            },
+            {
+                num: 73,
+                text: 'Microsoft powerpoint de slayt hazırlarken ses eklemek için hangi menü kullanılır?',
+                options: ['Ekle', 'Tasarım', 'Geçişler', 'Slayt gösterisi', 'Görünüm'],
+                correct: 'A'
+            },
+            {
+                num: 74,
+                text: 'Bir satırın yüksekliğini, o satır içindeki bilgilere göre otomatik olarak ayarlayan seçenek hangisidir?',
+                options: [
+                    'Biçim –Satır- En uygun yükseklik',
+                    'Biçim-Sütun- En uygun genişlik',
+                    'Araçlar-Otomatikdüzelt',
+                    'Ekle-Satır',
+                    'Biçim -Gözden geçir'
+                ],
+                correct: 'A'
+            },
+            {
+                num: 75,
+                text: 'Hücre içerisindeki bir bilgi veya formülü düzeltmek için hangi fonksiyon tuşuna basılır.?',
+                options: ['F3', 'F8', 'F6', 'F5', 'F2'],
+                correct: 'E'
+            },
+            {
+                num: 76,
+                text: "C3 hücresinde personelin maaşı bulunmaktadır. Buna göre personel maaşının %15'ini hesaplayan formül aşağıdakilerden hangisidir?",
+                options: [
+                    '=C3*%15',
+                    '=C3*15%',
+                    '=C3*15',
+                    '=C3*1,5',
+                    '=C3*15/2'
+                ],
+                correct: 'B'
+            },
+            {
+                num: 77,
+                text: 'Yazım denetimi ve dilbilgisi işlemlerindeki geçerli dili değiştirmek için kullanılan sekme hangisidir ?',
+                options: [
+                    'Biçimlendirmeyi Göster',
+                    'Çeviri',
+                    'Dil',
+                    'Koru',
+                    'Araştır'
+                ],
+                correct: 'C'
+            },
+            {
+                num: 78,
+                text: 'Ekle grafik ne işlem yapar?',
+                options: [
+                    'Çalışma kitabına grafik ekler',
+                    'Çalışma kitabından grafik siler',
+                    'Çalışma kitabına grafik kopyalar',
+                    "Çalışma kitabından dosya ismini değiştirir",
+                    'Çalışma kitabına bir grafik çizer'
+                ],
+                correct: 'A'
+            },
+            {
+                num: 79,
+                text: 'Aşağıdakilerden hangisinde giriş bölümünde panoda bulunmaz?',
+                options: ['Yapıştır', 'Kes', 'Kopyala', 'Biçim boyası', 'Metni kaldır'],
+                correct: 'E'
+            },
+            {
+                num: 80,
+                text: "B2'den B6'ya kadar olan hücreler arasındaki en yüksek notu aşağıdaki formüllerden hangisi verir?",
+                options: [
+                    '=topla(B2:B6)',
+                    '=mak(B2:B6)',
+                    '=min(B2:B6)',
+                    '=mak(B2;B6)',
+                    '=eğer(B2;B3)'
+                ],
+                correct: 'B'
+            },
+            {
+                num: 81,
+                text: 'Powerpointe yeni slayt hangi kısayol tuşu ile eklenir?',
+                options: ['Ctrl+N', 'Ctrl+M', 'Ctrl+C', 'Ctrl+E', 'Ctrl+X'],
+                correct: 'B'
+            },
+            {
+                num: 82,
+                text: 'Giriş- paragraf- sekme seçeneğiyle aşağıdakilerden hangisi yapılamaz?',
+                options: [
+                    'Belli noktaları sekme durakları koymak',
+                    'Belirtilen sekmeleri silmek',
+                    'Sayfa numarası vermek',
+                    'Sekmelerin hizasını değiştirmek',
+                    'Kenarlık ve gölgelendirme ekleyebiliriz'
+                ],
+                correct: 'B'
+            },
+            {
+                num: 83,
+                text: '=Eğer(E4>70;"Geçti";"Kaldı") işleminin açıklaması aşağıdakilerden hangisidir ?',
+                options: [
+                    'E4 büyük eşit 70 ise Kaldı yazar',
+                    'E4 boş ise Geçti yazar',
+                    'E4 küçük 70 ise Geçti yazar',
+                    'E4 büyük 70 ise Geçti yazar',
+                    'Hiçbiri'
+                ],
+                correct: 'D'
+            },
+            {
+                num: 84,
+                text: 'Sunuya slayt eklemek için, aşağıdaki işlemlerden hangisi yapılır?',
+                options: [
+                    'Araç çubuğundaki ilgili düğmelerini kullanmak.',
+                    'Ekle sekmesinin Resimler grubunda Yeni Slayt Ekle \'yi tıklamak.',
+                    'Giriş sekmesinde, Yeni Slayt düğmesinin yanında, slayt simgesinin altındaki oku tıklamak.',
+                    'Ekle sekmesinde, Yeni Slayt Ekle \'yi tıklamak.',
+                    "Tasarım sekmesinde Slayt Ekle 'yi tıklamak."
+                ],
+                correct: 'C'
+            },
+            {
+                num: 85,
+                text: 'Bir pencerede KÖPRÜ komutu hangi menü içindedir?',
+                options: ['Görünüm', 'Ekle', 'Tablo', 'Araçlar', 'Hiçbiri'],
+                correct: 'B'
+            },
+            {
+                num: 86,
+                text: "PowerPoint' te sununun gösterimini sağlamak için aşağıdakilerden hangisi doğrudur ?",
+                options: [
+                    'Düzen / Gösteriyi Görüntüle',
+                    'Görünüm / Gösteriyi Görüntüle',
+                    'Dosya / Gösteriyi Görüntüle',
+                    'Slayt Gösterisi / Gösteriyi Görüntüle',
+                    'Biçim / Gösteriyi Görüntüle'
+                ],
+                correct: 'D'
+            },
+            {
+                num: 87,
+                text: 'Yukarıdaki veriler doğrultusunda hem yazılıdan hem de uygulamadan aldığı not 50 ye eşit ve yüksekse"Geçti" değilse "Kaldı" yazan formül hangi şıkta doğru olarak verilmiştir?',
+                options: [
+                    '=EĞER(YADA(A2>=50;B2>=50);"GEÇTİ";"KALDI")',
+                    '=EĞER(VE(A2>=50;B2>=50);"GEÇTİ";"KALDI")',
+                    '=EĞER(VE(A2>=50;B2>=50);"KALDI";"GEÇTİ")',
+                    '=EĞER(VE(A2>=50;"GEÇTİ";"KALDI")',
+                    'EĞER(VE YA(A2<50B2>50)"KALDI";"GEÇTİ")'
+                ],
+                correct: 'B'
+            },
+            {
+                num: 88,
+                text: 'Excel de arka plan rengi hangi menüden eklenir?',
+                options: [
+                    'Biçim- sayfa- sil',
+                    'Biçim- sayfa- arka plan',
+                    'Ekle- çalışma sayfası',
+                    'Düzen- sayfa adlandır.',
+                    'Görünüm –Arka plan'
+                ],
+                correct: 'B'
+            },
+            {
+                num: 89,
+                text: 'Ekle- Grafik ne işlem yapar?',
+                options: [
+                    'Çalışma kitabına bir grafik ekler',
+                    'Çalışa kitabından bir grafik siler',
+                    'Çalışma kitabına bir grafik kopyalar',
+                    'Çalışma kitabından bir dosya ismini değiştirir.',
+                    'tablodaki verileri hesaplar.'
+                ],
+                correct: 'A'
+            },
+            {
+                num: 90,
+                text: "MS PowerPoint'te oluşturulmuş olan Slayt gösterisini geçerli olan slayttan itibaren görüntülemek için aşağıdaki kısayol tuşlarından hangisi kullanılır?",
+                options: ['Shift + F5', 'F5', 'Ctrl + F5', 'Shift + Ctrl + F5', 'Ctrl + Alt + F5'],
+                correct: 'A'
+            },
+            {
+                num: 91,
+                text: 'EXCEL programı içerisinde en üst satırın dondurulması işlemi hangi yol izlenerek gerçekleştirilebilir?',
+                options: [
+                    'Giriş > Pencere > Bölmeleri Dondur > Üst Satırı Dondur',
+                    'Görünüm > Yakınlaştır > Bölmeleri Dondur > Üst Satırı Dondur',
+                    'Giriş > Yakınlaştır > Bölmeleri Dondur > Üst Satırı Dondur',
+                    'Görünüm > Pencere > Üst Satırı Dondur',
+                    'Görünüm > Pencere > Bölmeleri Dondur > Üst Satırı Dondur'
+                ],
+                correct: 'E'
+            },
+            {
+                num: 92,
+                text: "C2'den C8'e kadar olan hücrelerdeki değerler ile D2'den D8'e kadar olan hücrelerdeki değerlerden çıkartmak için nasıl bir formül yazılmalıdır?",
+                options: [
+                    '=(C2:C8) – (D2:D8)',
+                    '=TOPLA(C2:C8) – (D2:D8)',
+                    '=(C2:C8 – D2:D8)',
+                    '=TOPLA(C2:C8) – ÇIKART(D2:D8)',
+                    '=(C2+C8) – (D2+D8)'
+                ],
+                correct: 'A'
+            },
+            {
+                num: 93,
+                text: "Aşağıdakilerden hangisi Excel'de formül çubuğunu gösterir gizler?",
+                options: [
+                    'Görünüm – Durum Çubuğu',
+                    'Görünüm – Araç Çubuğu',
+                    'Görünüm – Formül Çubuğu',
+                    'Görünüm – Altbilgi, Üstbilgi',
+                    'Görünüm-ileti çubuğu'
+                ],
+                correct: 'C'
+            },
+            {
+                num: 94,
+                text: 'Aşağıdaki fonksiyonlardan hangisi tarih ve saati verir?',
+                options: ['=ŞİMDİ()', '=BUGÜN()', '=TARİH()', '=GÜN()', '=SAAT()'],
+                correct: 'A'
+            },
+            {
+                num: 95,
+                text: 'aşağıdakilerden hangisi excel ekle menüsünde bulunur ?',
+                options: [
+                    'kenar boşlukları',
+                    'koşullu biçimlendirme',
+                    'tablo ve simgeler',
+                    'formüller',
+                    'arka plan düzeltmeleri'
+                ],
+                correct: 'C'
+            },
+            {
+                num: 96,
+                text: 'aşağıdakilerden hangisinde veri kısmında bulunmaz ?',
+                options: ['bağlantılar', 'sırala ve filtre uygula', 'veri araçları', 'temalar', 'anahat'],
+                correct: 'D'
+            },
+            {
+                num: 97,
+                text: "aşağıdakilerden hangisi powerpoint'te tasarım menüsünde bulunmaz ?",
+                options: [
+                    'sayfa yapısı',
+                    'temalar',
+                    'arka plan',
+                    'arka plan stilleri',
+                    'animasyonlar'
+                ],
+                correct: 'E'
+            },
+            {
+                num: 98,
+                text: 'Ekle menüsünde hangi seçenek yoktur ?',
+                options: ['Tablo', 'Grafik', 'Resim', 'Şekiller', 'Tema'],
+                correct: 'E'
+            },
+            {
+                num: 99,
+                text: 'Yukarıdaki veriler doğrultusunda hem yazılıdan hem de uygulamadan aldığı not 50 ye eşit ve yüksekse"Geçti" değilse "Kaldı" yazan formül hangi şıkta doğru olarak verilmiştir?',
+                options: [
+                    '=EĞER(YADA(A2>=50;B2>=50);"GEÇTİ";"KALDI")',
+                    '=EĞER(VE(A2>=50;B2>=50);"GEÇTİ";"KALDI")',
+                    '=EĞER(VE(A2>=50;B2>=50);"KALDI";"GEÇTİ")',
+                    '=EĞER(VE(A2>=50;"GEÇTİ";"KALDI")'
+                ],
+                correct: 'B'
+            },
+            {
+                num: 100,
+                text: 'Excel ile hangi işlem yapılamaz?',
+                options: [
+                    'Grafik',
+                    'Tablolama',
+                    'Hesaplama',
+                    'Disket Kopyalama',
+                    'Kopyalama'
+                ],
+                correct: 'D'
+            },
+            {
+                num: 101,
+                text: 'Yeni bir çalışma kitabı oluşturmak için hangi tuş kombinasyonunu kullanırız?',
+                options: ['Ctrl-O', 'Ctrl-P', 'Ctrl-Y', 'Ctrl-N', 'Ctrl-V'],
+                correct: 'D'
+            },
+            {
+                num: 102,
+                text: '=b4+b5+b6+b7 işleminin eşdeğeri Aşağıdakilerden hangisidir?',
+                options: [
+                    '=topla(b4;b7)',
+                    '=topla(b4,b7)',
+                    '=topla(b4:b7)',
+                    '=topla(b4+b7)',
+                    '=topla(b4.b7)'
+                ],
+                correct: 'C'
+            },
+            {
+                num: 103,
+                text: "Aşağıdakilerden hangisi Excel'de formül Çubuğunu gösterir gizler?",
+                options: [
+                    'Görünüm – Durum Çubuğu',
+                    'Görünüm – Araç Çubuğu',
+                    'Görünüm – Formül Çubuğu',
+                    'Görünüm – Altbilgi, Üstbilgi',
+                    'Görünüm - Yazı Tipi'
+                ],
+                correct: 'C'
+            },
+            {
+                num: 104,
+                text: "Excel uygulamasının standart yazıtipini ve boyutunu ayarlamak için kullanılan yol Aşağıdakilerden hangisidir?",
+                options: [
+                    'Araçlar-Seçenekler-Görünüm',
+                    'Araçlar-Seçenekler-Hesaplama',
+                    'Araçlar-Seçenekler-Düzen',
+                    'Araçlar-Seçenekler-Genel',
+                    'Araçlar-Seçenekler-Durum Çubuğu'
+                ],
+                correct: 'A'
+            },
+            {
+                num: 105,
+                text: "Power Point'e yeni slayt hangi kısayol tuşu ile eklenir?",
+                options: ['Ctrl+N', 'Ctrl+M', 'Ctrl+C', 'Ctrl+E', 'Ctrl+P'],
+                correct: 'B'
+            },
+            {
+                num: 106,
+                text: '=Eger(E4>70;"Geçti";"Kaldı") işleminin açıklaması aşagıdakilerden hangisidir?',
+                options: [
+                    'E4 büyük eşit 70 ise Kaldı yazar',
+                    'E4 boş ise Geçti yazar',
+                    'E4 küçük 70 ise Geçti yazar',
+                    'E4 büyük 70 ise Geçti yazar',
+                    'E4 eşittir 70 ise Geçti yazar'
+                ],
+                correct: 'D'
+            },
+            {
+                num: 107,
+                text: 'Aşagıdakilerden hangisi hücre içine sığmayan veriyi aynı hücre içinde bir alt satıra yazılmasını saglar?',
+                options: [
+                    'Biçim- Hücreler - Hizalama - Yatay –Metni kaydır',
+                    'Biçim - Hücreler- Hizalama - Metin denetimi - Metni kaydır',
+                    'Biçim - Hizala - Kaydır',
+                    'Biçim - Hücreler -Seçim alanını kaydır',
+                    "Biçim - Hücreler - kaydır"
+                ],
+                correct: 'B'
+            },
+            {
+                num: 108,
+                text: 'Excelde tüm satır veya tüm sütunu nasıl seçersiniz?',
+                options: [
+                    'Adları üzerine tıklayıp seçebiliriz..',
+                    'Formül ile yaparız.',
+                    'Sayfa sonu önizleme komutu ile yapılır.',
+                    'Sekmelerden yapılır.',
+                    'hiçbiri'
+                ],
+                correct: 'A'
+            },
+            {
+                num: 109,
+                text: 'word sayfasında aşağıdaki yollardan hangisi kullanılarak bir belgeye verilen ismi değiştirebiliriz?',
+                options: [
+                    'gözden geçir-balonlar',
+                    'gözden geçir-belgeyi koru',
+                    'gözden geçir-karşılaştır',
+                    'gözden geçir düzenleme',
+                    'gözden geçir - değişiklikleri izle- kullanıcı adı değiştir'
+                ],
+                correct: 'E'
+            },
+            {
+                num: 110,
+                text: 'Yeni ve boş bir sütun eklemek için hangisi kullanılır?',
+                options: [
+                    'Ekle – Hücreler – Hücreleri Aşağı Ötele',
+                    'Ekle – Ad',
+                    'Ekle – Sütun',
+                    'Düzen – Özel Yapıştır',
+                    'Düzen-ad'
+                ],
+                correct: 'C'
+            },
+            {
+                num: 111,
+                text: 'Veri tablosunun grafiğini oluşturmak için hangi yöntem izlenir?',
+                options: [
+                    'Ekle – Resim',
+                    'Ekle – Grafik',
+                    'Biçim – Otomatik Biçim',
+                    'Araçlar – Özelleştir',
+                    'ekle-özelleştir'
+                ],
+                correct: 'B'
+            },
+            {
+                num: 112,
+                text: "Excel'de A1'den D1'e kadar olan sayıların toplamını bulan formül aşağıdakilerden hangisidir?",
+                options: [
+                    '=A1+C1+D1',
+                    'TOPLA(A1:D1)',
+                    '=TOPLA(A1+D1)',
+                    '=TOPLA(A1:D1)',
+                    '=TOPLA(A1.D1)'
+                ],
+                correct: 'D'
+            },
+            {
+                num: 113,
+                text: 'Slaytların birleşmesinden ne elde edilir?',
+                options: ['Tema', 'Arka Plan', 'Sunu', 'Tasarım', 'gözden geçir'],
+                correct: 'C'
+            },
+            {
+                num: 114,
+                text: 'Bir sunudaki yazıyı çerçevesiyle birlikte nasıl silersiniz?',
+                options: [
+                    'Metin kutusu üzerine sol tuş- Düzen- Temizle',
+                    'Metin kutusu üzerinde - Sağ tuş-Sil',
+                    'Düzen-Slayt sil',
+                    'Metin kutusu çerçevesi üzerinde - Sağ tuş - Kes',
+                    'metin kutusu slayt - sağ tuş -sil'
+                ],
+                correct: 'D'
+            },
+            {
+                num: 115,
+                text: 'Excel çalışma kitabında sütun ile satırın birleştiği bölüme verilen ad hangisidir?',
+                options: ['Sütun', 'Satır', 'İşlev', 'Hücre', 'resim'],
+                correct: 'D'
+            },
+            {
+                num: 116,
+                text: 'Excel programı ile ilgili aşağıdaki bilgilerden hangisi doğrudur ?',
+                options: [
+                    'Satırlar harflerle ifade edilebilir',
+                    'Sütunlar rakamlarla ifade edilebilir',
+                    'Sütunla satırın birleşiminden oluşan bölüme hücre denir',
+                    'Excel sayfasında satır ve sütun sayısı eşittir.',
+                    'Satırlar sayılarla ifade edilebilir'
+                ],
+                correct: 'C'
+            },
+            {
+                num: 117,
+                text: 'Slaytlara geçiş hangi sekmeden verilir?',
+                options: ['Ekle', 'tasarım', 'slayt gösterisi', 'animasyonlar', 'word art'],
+                correct: 'D'
+            },
+            {
+                num: 118,
+                text: "Yukarıda ki Tabloda D1 hücresinde bulunan formülün sonucu kaçtır? (A1=4, C1=5, D1=A1*C1)",
+                options: ['28', '8', '20', '14', '80'],
+                correct: 'C'
+            },
+            {
+                num: 119,
+                text: 'Dosyaya üst bilgi ekleme işlemi nasıl yapılır ?',
+                options: [
+                    'Giriş-Üst bilgi ve Alt bilgi',
+                    'Görünüm – Üst bilgi ve Alt bilgi',
+                    'Ekle –Üst bilgi ve Alt bilgi',
+                    'Sayfa düzeni-Üst bilgi ve Alt bilgi',
+                    'Biçim- Üst bilgi ve Alt bilgi'
+                ],
+                correct: 'C'
+            },
+            {
+                num: 120,
+                text: 'Belgeye sayfa numarası eklemek için aşağıdakilerden hangisi yapılır ?',
+                options: [
+                    'Sayfa düzeni – Sayfa numarası',
+                    'Giriş-Üst bilgi –Sayfa numarası',
+                    'Biçim – Sayfa numarası',
+                    'Ekle – Üst bilgi –Alt bilgi _Sayfa numarası',
+                    'Ekle- Sayfa düzeni'
+                ],
+                correct: 'D'
+            },
+            {
+                num: 121,
+                text: 'Çalışma sayfanızın yönünü değiştirmek için aşağıdakilerden hangisi kullanılır ?',
+                options: [
+                    'Sayfa düzeni- Sayfa Yapısı – Yönlendirme',
+                    'Dosya – Sayfa yapısı – Yönlendirme',
+                    'Giriş- Sayfa yapısı- Seçenekler',
+                    'Başvurular – Sayfa yapısı – Kenarlıklar',
+                    "Görünüm- Sayfa yapısı"
+                ],
+                correct: 'A'
+            },
+            {
+                num: 122,
+                text: 'Hazırlanan bir belgeye tablo eklemek için hangi süreç takip edilmelidir ?',
+                options: [
+                    'Giriş- Tablo',
+                    'Tablo- Tablo ekle',
+                    'Ekle – Tablo',
+                    'Nesne- Tablo',
+                    'Giriş- Ekle'
+                ],
+                correct: 'C'
+            },
+            {
+                num: 123,
+                text: 'Yeni ve boş bir sütun eklemek için hangisi kullanılır?',
+                options: [
+                    'Ekle – Hücreler – Hücreleri Aşağı Ötele',
+                    'Ekle – Ad',
+                    'Ekle – Sütun',
+                    'Düzen – Özel Yapıştır',
+                    'Düzen – Hücreler – Ad'
+                ],
+                correct: 'C'
+            },
+            {
+                num: 124,
+                text: 'Veri tablosunun grafiğini oluşturmak için hangi yöntem izlenir?',
+                options: [
+                    'Ekle – Resim',
+                    'Ekle – Grafik',
+                    'Biçim – Otomatik Biçim',
+                    'Araçlar – Özelleştir',
+                    'Biçim – Resim'
+                ],
+                correct: 'B'
+            },
+            {
+                num: 125,
+                text: 'Aşağıdakilerden hangisi çalışma kitabına çalışma sayfası ekler?',
+                options: [
+                    'Ekle – Çalışma',
+                    'Biçim – Sayfa',
+                    'Ekle – Çalışma Sayfası',
+                    'Veri – Çalışma – Sayfa',
+                    'Veri – Çalışma'
+                ],
+                correct: 'C'
+            },
+            {
+                num: 126,
+                text: 'Ekle-Hücreler komut satırı ile aşağıdakilerden hangisi yapılamaz?',
+                options: [
+                    'Yeni bir çalışma sayfası açar.',
+                    'Yeni bir satır açar.',
+                    'Yeni bir hücre ekler.',
+                    'Yeni bir sütun ekler.',
+                    'yeni bir sayfa ekler.'
+                ],
+                correct: 'A'
+            },
+            {
+                num: 127,
+                text: 'Aşağıdaki formüllerin hangisinde hücre adresi sabitlenmiştir?',
+                options: [
+                    '=TOPLA(A1;A3)',
+                    '=TOPLA($A$1+B5)',
+                    '=BUGÜN(A1)',
+                    '=ŞİMDİ()'
+                ],
+                correct: 'B'
+            },
+            {
+                num: 128,
+                text: "Aşağıdakilerden hangisi Excel'de formül çubuğunu gösterir gizler?",
+                options: [
+                    'Görünüm – Durum Çubuğu',
+                    'Görünüm – Araç Çubuğu',
+                    'Görünüm – Formül Çubuğu',
+                    'Görünüm – Altbilgi, Üstbilgi'
+                ],
+                correct: 'C'
+            },
+            {
+                num: 129,
+                text: 'Sayfaya Excel\'de yeni açıklama eklemek için hangi sekmeye tıklamalıyız?',
+                options: ['Gözden Geçir', 'ekle', 'Giriş', 'Görünüm'],
+                correct: 'A'
+            },
+            {
+                num: 130,
+                text: 'Power Pointe yeni slayt hangi kısayol tuşu ile eklenir?',
+                options: ['Ctrl+N', 'Ctrl+M', 'Ctrl+C', 'Ctrl+E'],
+                correct: 'B'
+            },
+            {
+                num: 131,
+                text: 'Ekle / Grafik ne işlem yapar?',
+                options: [
+                    'Çalışma kitabına bir grafik ekler.',
+                    'Çalışma kitabından bir grafik siler',
+                    'Çalışma kitabına bir grafik kopyalar.',
+                    'Çalışma kitabından bir dosya ismini değiştirir',
+                    'hiçbiri'
+                ],
+                correct: 'A'
+            },
+            {
+                num: 132,
+                text: 'METNE BİR TABLO EKLEMEK İÇİN HANGİ MENÜ KULLANILIR?',
+                options: ['GİRİŞ', 'GÖZDEN GEÇİR', 'EKLE', 'TASARIM', 'SAYFA DÜZEN MENÜSÜ'],
+                correct: 'C'
+            },
+            {
+                num: 133,
+                text: 'SLAYT TA KÖPRÜ EKLEME İŞİNİ HANGİ KISAYOLLA YAPILIR?',
+                options: ['CTRL+C', 'CTRL+M', 'CTRL+K', 'CTRL+Ü', 'CTRL+X'],
+                correct: 'C'
+            },
+            {
+                num: 134,
+                text: '=Eğer(A3<50;"Orta";Eğer(A3<75;"İyi";"Pekiyi")) formülü; A3 hücresinde 67 değeri varken hangi sonucu verir?',
+                options: [
+                    'Hata mesajı verir',
+                    'Hücre içinde İyi yazar',
+                    'Hücre içinde Orta yazar',
+                    'Hücre içinde Pekiyi yazar',
+                    'hücre içinde kalır yazar'
+                ],
+                correct: 'B'
+            },
+            {
+                num: 135,
+                text: 'Dosyaya üstbilgi ekleme işi nasıl yapılır?',
+                options: [
+                    'Giriş- üst bilgi ve alt bilgi',
+                    'Görünüm- üst bilgi ve alt bilgi',
+                    'Ekle- üst bilgi ve alt bilgi',
+                    'Sayfa düzeni-üst bilgi alt bilgi',
+                    'Gözden geçir- üst bilgi ve alt bilgi'
+                ],
+                correct: 'C'
+            },
+            {
+                num: 136,
+                text: 'Tablonun bir alanında resim ses veya grafik gibi nesneler saklanması aşağıdaki hangi veri tipiyle olur?',
+                options: [
+                    'Tarih-saat',
+                    'Para birimi',
+                    'Ole nesnesi',
+                    'Otomatik sayı',
+                    'Hiçbiri'
+                ],
+                correct: 'C'
+            },
+            {
+                num: 137,
+                text: 'Aşağıdakilerden hangisi çalışma kitabına çalışma sayfası ekler?',
+                options: [
+                    'Ekle-satır',
+                    'Ekle- çalışma sayfası',
+                    'Ekle- sayfa',
+                    'Veri- çalışma-sayfa',
+                    'Veri –satır'
+                ],
+                correct: 'B'
+            },
+            {
+                num: 138,
+                text: 'Excel de bir hücreye veya tabloya kenarlık eklemek için aşağıdaki yollardan hangisi kullanılır?',
+                options: [
+                    'Biçim-hücreler',
+                    'Düzen- hücreler',
+                    'Dosya- hücreler',
+                    'Ekle- hücreler',
+                    'Görünüm- hücreler'
+                ],
+                correct: 'A'
+            },
+            {
+                num: 139,
+                text: "Aşağıdakilerden hangisi Excel'de formül çubuğunu gösterir gizler?",
+                options: [
+                    'Görünüm – Durum Çubuğu',
+                    'Görünüm – Araç Çubuğu',
+                    'Görünüm – Formül Çubuğu',
+                    'Görünüm – Altbilgi, Üstbilgi',
+                    'hiçbiri'
+                ],
+                correct: 'C'
+            },
+            {
+                num: 140,
+                text: 'Aşağıdakilerden hangisi formül olamaz?',
+                options: [
+                    'A1+B1',
+                    '=A1+B1',
+                    '=(A1+B1)',
+                    '=TOPLA(A1;B1)',
+                    '=ORTALAMA(A1;B1)'
+                ],
+                correct: 'A'
+            },
+            {
+                num: 141,
+                text: 'Aşağıdakilerden hangisi hücre içine sığmayan veriyi aynı hücre içinde bir alt satıra yazılmasını sağlar?',
+                options: [
+                    'Biçim – Hücreler – Hizalama – Yatay – Metni kaydır',
+                    'Biçim – Hücreler – Hizalama – Metin denetimi – Metni kaydır',
+                    'Biçim – Hizala – Kaydır',
+                    'Biçim – Hücreler – Seçim alanını kaydır',
+                    'Biçim-hücreler'
+                ],
+                correct: 'B'
+            },
+            {
+                num: 142,
+                text: "PowerPoint'te slay ta resim nasıl eklenir?",
+                options: ['ekle', 'giriş', 'grafik', 'gözden geçir', 'tasarım'],
+                correct: 'A'
+            }
+        ];
+
+        let userAnswers = {};
+        let stats = {
+            answered: 0,
+            correct: 0,
+            incorrect: 0
+        };
+
+        function updateStats() {
+            document.getElementById('answered-count').textContent = stats.answered;
+            document.getElementById('correct-count').textContent = stats.correct;
+            document.getElementById('incorrect-count').textContent = stats.incorrect;
+            
+            const successRate = stats.answered > 0 
+                ? Math.round((stats.correct / stats.answered) * 100) 
+                : 0;
+            document.getElementById('success-rate').textContent = successRate + '%';
+        }
+
+        function checkAnswer(questionNum, selectedLetter, correctLetter) {
+            const questionDiv = document.querySelector(`[data-question="${questionNum}"]`);
+            const options = questionDiv.querySelectorAll('.option');
+            const resultMessage = questionDiv.querySelector('.result-message');
+            
+            // Eğer daha önce cevaplanmışsa, istatistikleri güncelle
+            if (userAnswers[questionNum]) {
+                const prevAnswer = userAnswers[questionNum];
+                if (prevAnswer === correctLetter) {
+                    stats.correct--;
+                } else {
+                    stats.incorrect--;
+                }
+                stats.answered--;
+            }
+            
+            userAnswers[questionNum] = selectedLetter;
+            
+            // Seçilen ve doğru cevapları işaretle
+            options.forEach((option, index) => {
+                const letter = ['A', 'B', 'C', 'D', 'E'][index];
+                option.classList.remove('selected', 'correct', 'incorrect');
+                
+                if (letter === selectedLetter) {
+                    option.classList.add('selected');
+                    if (letter === correctLetter) {
+                        option.classList.add('correct');
+                        stats.correct++;
+                    } else {
+                        option.classList.add('incorrect');
+                        stats.incorrect++;
+                    }
+                } else if (letter === correctLetter) {
+                    option.classList.add('correct');
+                }
+            });
+            
+            // Sonuç mesajını göster
+            if (selectedLetter === correctLetter) {
+                resultMessage.textContent = '✓ Doğru Cevap!';
+                resultMessage.className = 'result-message correct';
+                stats.answered++;
+            } else {
+                resultMessage.textContent = `✗ Yanlış Cevap! Doğru cevap: ${correctLetter}`;
+                resultMessage.className = 'result-message incorrect';
+                stats.answered++;
+            }
+            
+            updateStats();
+        }
+
+        function renderQuestions() {
+            const container = document.getElementById('questions-container');
+            const letters = ['A', 'B', 'C', 'D', 'E'];
+            
+            questions.forEach(q => {
+                const questionDiv = document.createElement('div');
+                questionDiv.className = 'question';
+                questionDiv.setAttribute('data-question', q.num);
+                
+                let html = `<div class="question-number">Soru ${q.num}</div>`;
+                html += `<div class="question-text">${q.text}</div>`;
+                html += '<ul class="options">';
+                
+                q.options.forEach((option, index) => {
+                    const letter = letters[index];
+                    html += `<li class="option">
+                        <input type="radio" name="question-${q.num}" value="${letter}" id="q${q.num}-${letter}">
+                        <label for="q${q.num}-${letter}">
+                            <span class="answer-label">${letter})</span> ${option}
+                        </label>
+                    </li>`;
+                });
+                
+                html += '</ul>';
+                html += `<div class="result-message"></div>`;
+                questionDiv.innerHTML = html;
+                
+                // Radio button değişikliklerini dinle
+                const radioButtons = questionDiv.querySelectorAll('input[type="radio"]');
+                radioButtons.forEach(radio => {
+                    radio.addEventListener('change', function() {
+                        checkAnswer(q.num, this.value, q.correct);
+                    });
+                });
+                
+                container.appendChild(questionDiv);
+            });
+            
+            updateStats();
+        }
+
+        renderQuestions();
+    </script>
+</body>
+</html>
